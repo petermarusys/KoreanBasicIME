@@ -486,7 +486,21 @@ public class SoftKeyboard extends InputMethodService
 	            	}
 	            	else
 	            	{
-	            		translateKeyDown(keyCode, event);
+	            		InputConnection ic = getCurrentInputConnection();
+	            		if (ic != null) {
+	            			if (mComposing.length() > 0) {
+	            				commitTyped(ic);
+	            			}
+	            			ic.commitText(" ", 1);
+	            		}
+	            		if (kauto.IsKoreanMode())
+	            		{
+	            			kauto.FinishAutomataWithoutInput();
+	            		}
+	            		if (mInputView != null)
+	            		{
+	            			updateShiftKeyState(getCurrentInputEditorInfo());
+	            		}
 	                    return true;
 	            	}
 	//            	break;
